@@ -14,12 +14,20 @@
 <meta property="og:title" content="PS5 SSD upgrade, installed at your door · TechLab Lebanon">
 <meta property="og:description" content="1 TB $230 · 2 TB $430, all-in. We pick up, install, test and return your PS5. Pay on return.">
 <meta property="og:url" content="https://d0v4z.github.io/techlab/">
-<meta property="og:image" content="https://d0v4z.github.io/techlab/img/logo.png">
+<meta property="og:image" content="https://d0v4z.github.io/techlab/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 
+<script>
+/* Microsoft Clarity (free heatmaps + session recordings): paste the project ID */
+window.TL_CLARITY = '';
+(function (c) { if (!c) return; (function (w, d, t, i) { w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); }; var s = d.createElement(t); s.async = 1; s.src = 'https://www.clarity.ms/tag/' + i; var y = d.getElementsByTagName(t)[0]; y.parentNode.insertBefore(s, y); })(window, document, 'script', c); })(window.TL_CLARITY);
+/* real customer reviews only: { name, area, text, size } — the section stays hidden while this is empty */
+window.TL_REVIEWS = [];
+</script>
 <!-- Analytics: paste your Google Analytics 4 ID and/or Meta Pixel ID below, then remove the comment markers.
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
@@ -417,6 +425,14 @@ html[dir=rtl] .mcta{padding:10px 18px 10px 10px}
   </div>
 </section>
 
+<section class="sec" id="reviews" hidden>
+  <div class="wrap">
+    <span class="kick rv" data-i="rK">From customers</span>
+    <h2 class="rv" style="--i:1;margin-top:14px" data-i="rH">What gamers say.</h2>
+    <div class="cards" id="revs"></div>
+  </div>
+</section>
+
 <section class="sec white why" id="why">
   <div class="wrap g">
     <div>
@@ -499,6 +515,7 @@ html[dir=rtl] .mcta{padding:10px 18px 10px 10px}
     hK: 'كيف منشتغل', hH: 'ما بتطلع من البيت.', w1h: 'راسلنا', w1p: 'قلّنا موديل الـ PS5، الحجم يلّي بدّك ياه ومنطقتك. منأكّدلك السعر ووقت الاستلام.',
     w2h: 'منستلمه', w2p: 'منستلم الـ PS5 من باب بيتك ومنصوّر حالته والرقم التسلسلي معك.', w3h: 'منركّب ومنجرّب', w3p: 'منفتح علبة الهارد المسكّرة عالكاميرا، منركّبه، منفرمته ومنجرّبه بكامل سعته.',
     w4h: 'بيرجعلك، وبعدين بتدفع', w4p: 'الـ PS5 بيرجع خلال ١–٣ أيام. بتتأكّد إنّه شغّال، وبتدفع Whish أو كاش.',
+    rK: 'من الزباين', rH: 'شو قالوا الجيمرز.',
     gK: 'ضماننا', gH: 'جهازك بأمان معنا.', gP: 'تسليم الـ PS5 مش شي صغير، فهيدا بالظبط شو منضمنلك.',
     g1: 'بتدفع بس لمّا يشتغل', g1p: 'بلا عربون. بتدفع لمّا يرجع الـ PS5 لإيدك وشغّال.', g2: 'الضرر مضمون', g2p: 'إذا خربنا جهازك، منصلّحه أو منبدّله. ببساطة.',
     g3: 'ضمانين', g3p: 'الهارد عليه ضمان الشركة، والتركيب مضمون ٣ أشهر.', g4: 'أصلي، عالكاميرا', g4p: 'بس ماركات معروفة. منفتح العلبة المسكّرة عالفيديو لتشوف إنّه جديد.',
@@ -545,6 +562,17 @@ html[dir=rtl] .mcta{padding:10px 18px 10px 10px}
     $('#go').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   }
   $('#go').addEventListener('click', () => { try { window.gtag && gtag('event', 'whatsapp_click', { size: sel.s, model: sel.m }); window.fbq && fbq('track', 'Contact'); } catch (e) {} });
+  /* track every contact tap (Clarity custom events + GA/dataLayer if added) */
+  const track = (n, d) => { try { window.clarity && clarity('event', n); window.gtag && gtag('event', n, d || {}); (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: n }, d || {})); } catch (e) {} };
+  document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const h = a.getAttribute('href') || '';
+    if (a.id === 'go') track('booking_whatsapp', { size: sel.s, model: sel.m });
+    else if (h.includes('wa.me')) track('whatsapp_click'); else if (h === '#book') track('book_click'); else if (h.includes('instagram')) track('instagram_click'); else if (h.startsWith('tel:')) track('call_click');
+  }, true);
+  /* real reviews, if any */
+  const RV = window.TL_REVIEWS || [];
+  if (RV.length) { const esc = v => String(v || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    $('#revs').innerHTML = RV.map((r, i) => `<div class="cd rv" style="--i:${i % 4}"><p style="font-size:16px;color:inherit">“${esc(r.text)}”</p><h3 style="margin-top:14px;font-size:15px">${esc(r.name)}${r.area ? ' · ' + esc(r.area) : ''}</h3>${r.size ? `<p>${esc(r.size)}</p>` : ''}</div>`).join('');
+    $('#reviews').hidden = false; }
 
   /* scroll story */
   const story = $('#story'), stage = $('#stage'), ssd = $('#ssd'), shd = $('#shd');
